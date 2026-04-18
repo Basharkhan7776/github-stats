@@ -128,7 +128,7 @@ app.get("/", async (c) => {
 
   if (!username) {
     const content = `
-      <rect width="500" height="200" fill="#ffffff"/>
+      <rect width="500" height="200" fill="none"/>
       <rect x="10" y="10" width="480" height="180" rx="12" fill="url(#cardGrad)"/>
       <text x="250" y="95" font-family="Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#3b82f6" text-anchor="middle">GitHub Streak</text>
       <text x="250" y="120" font-family="Segoe UI, sans-serif" font-size="14" fill="#888888" text-anchor="middle">Set GITHUB_USERNAME env variable</text>
@@ -141,7 +141,7 @@ app.get("/", async (c) => {
 
   if (!token) {
     const content = `
-      <rect width="500" height="200" fill="#ffffff"/>
+      <rect width="500" height="200" fill="none"/>
       <rect x="10" y="10" width="480" height="180" rx="12" fill="url(#cardGrad)"/>
       <text x="250" y="95" font-family="Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#3b82f6" text-anchor="middle">GitHub Streak</text>
       <text x="250" y="120" font-family="Segoe UI, sans-serif" font-size="14" fill="#888888" text-anchor="middle">Set GITHUB_TOKEN env variable</text>
@@ -183,7 +183,7 @@ app.get("/", async (c) => {
 
   if (graphqlData.errors) {
     const content = `
-      <rect width="500" height="200" fill="#ffffff"/>
+      <rect width="500" height="200" fill="none"/>
       <rect x="10" y="10" width="480" height="180" rx="12" fill="url(#cardGrad)"/>
       <text x="250" y="95" font-family="Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#3b82f6" text-anchor="middle">GitHub Streak</text>
       <text x="250" y="120" font-family="Segoe UI, sans-serif" font-size="14" fill="#888888" text-anchor="middle">User not found: ${username}</text>
@@ -201,7 +201,7 @@ app.get("/", async (c) => {
   const streak = calculateStreakFromCalendar(weeks);
 
   const content = `
-    <rect width="500" height="200" fill="#ffffff"/>
+    <rect width="500" height="200" fill="none"/>
     <rect x="10" y="10" width="480" height="180" rx="12" fill="#000000"/>
     <line x1="180" y1="60" x2="180" y2="140" stroke="#333333" stroke-width="1"/>
     <line x1="320" y1="60" x2="320" y2="140" stroke="#333333" stroke-width="1"/>
