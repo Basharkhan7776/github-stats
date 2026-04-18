@@ -110,90 +110,46 @@ function calculateStreakFromCalendar(weeks: ContributionWeek[]): {
   };
 }
 
+function getSvg(content: string): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="200" viewBox="0 0 500 200">
+    <defs>
+      <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#1a1a1a"/>
+        <stop offset="100%" style="stop-color:#000"/>
+      </linearGradient>
+    </defs>
+    ${content}
+  </svg>`;
+}
+
 app.get("/", async (c) => {
   const username = process.env.GITHUB_USERNAME;
   const token = process.env.GITHUB_TOKEN;
 
   if (!username) {
-    return c.html(`<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GitHub Streak</title>
-  <style>
-    * { margin: 0; padding: 0; }
-    body {
-      width: 400px;
-      height: 200px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .card {
-      width: 380px;
-      height: 180px;
-      background: #000;
-      border-radius: 8px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      font-family: 'Segoe UI', sans-serif;
-      color: #fff;
-    }
-    h1 { font-size: 24px; color: #3b82f6; }
-    p { font-size: 14px; color: #888; margin-top: 8px; }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <h1>GitHub Streak</h1>
-    <p>Set GITHUB_USERNAME env variable</p>
-  </div>
-</body>
-</html>`);
+    const content = `
+      <rect width="500" height="200" fill="#ffffff"/>
+      <rect x="10" y="10" width="480" height="180" rx="12" fill="url(#cardGrad)"/>
+      <text x="250" y="95" font-family="Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#3b82f6" text-anchor="middle">GitHub Streak</text>
+      <text x="250" y="120" font-family="Segoe UI, sans-serif" font-size="14" fill="#888888" text-anchor="middle">Set GITHUB_USERNAME env variable</text>
+    `;
+    return c.text(getSvg(content), 200, {
+      "Cache-Control": "public, max-age=3600",
+      "Content-Type": "image/svg+xml",
+    });
   }
 
   if (!token) {
-    return c.html(`<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GitHub Streak</title>
-  <style>
-    * { margin: 0; padding: 0; }
-    body {
-      width: 400px;
-      height: 200px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .card {
-      width: 380px;
-      height: 180px;
-      background: #000;
-      border-radius: 8px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      font-family: 'Segoe UI', sans-serif;
-      color: #fff;
-    }
-    h1 { font-size: 24px; color: #3b82f6; }
-    p { font-size: 14px; color: #888; margin-top: 8px; }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <h1>GitHub Streak</h1>
-    <p>Set GITHUB_TOKEN env variable</p>
-  </div>
-</body>
-</html>`);
+    const content = `
+      <rect width="500" height="200" fill="#ffffff"/>
+      <rect x="10" y="10" width="480" height="180" rx="12" fill="url(#cardGrad)"/>
+      <text x="250" y="95" font-family="Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#3b82f6" text-anchor="middle">GitHub Streak</text>
+      <text x="250" y="120" font-family="Segoe UI, sans-serif" font-size="14" fill="#888888" text-anchor="middle">Set GITHUB_TOKEN env variable</text>
+    `;
+    return c.text(getSvg(content), 200, {
+      "Cache-Control": "public, max-age=3600",
+      "Content-Type": "image/svg+xml",
+    });
   }
 
   const query = `
@@ -226,44 +182,16 @@ app.get("/", async (c) => {
   const graphqlData = (await graphqlRes.json()) as GraphQLResponse;
 
   if (graphqlData.errors) {
-    return c.html(`<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GitHub Streak</title>
-  <style>
-    * { margin: 0; padding: 0; }
-    body {
-      width: 500px;
-      height: 200px;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .card {
-      width: 480px;
-      height: 180px;
-      background: #000;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Segoe UI', sans-serif;
-      color: #fff;
-    }
-    h1 { font-size: 24px; color: #3b82f6; }
-    p { font-size: 14px; color: #888; margin-top: 8px; }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <h1>GitHub Streak</h1>
-    <p>User not found: ${username}</p>
-  </div>
-</body>
-</html>`);
+    const content = `
+      <rect width="500" height="200" fill="#ffffff"/>
+      <rect x="10" y="10" width="480" height="180" rx="12" fill="url(#cardGrad)"/>
+      <text x="250" y="95" font-family="Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#3b82f6" text-anchor="middle">GitHub Streak</text>
+      <text x="250" y="120" font-family="Segoe UI, sans-serif" font-size="14" fill="#888888" text-anchor="middle">User not found: ${username}</text>
+    `;
+    return c.text(getSvg(content), 200, {
+      "Cache-Control": "public, max-age=3600",
+      "Content-Type": "image/svg+xml",
+    });
   }
 
   const calendar =
@@ -272,71 +200,23 @@ app.get("/", async (c) => {
   const totalContributions = calendar?.totalContributions || 0;
   const streak = calculateStreakFromCalendar(weeks);
 
-  return c.html(
-    `<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GitHub Streak</title>
-  <style>
-    * { margin: 0; padding: 0; }
-    body {
-      width: 500px;
-      height: 200px;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .card {
-      width: 480px;
-      height: 180px;
-      background: #000;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Segoe UI', sans-serif;
-      color: #fff;
-    }
-    .stats { display: flex; align-items: center; gap: 24px; }
-    .stat { text-align: center; padding: 0 20px; }
-    .stat-number { font-size: 36px; font-weight: bold; }
-    .stat-label { font-size: 11px; color: #666; margin-top: 2px; }
-    .total .stat-number { color: #fff; }
-    .current .stat-number { color: #3b82f6; }
-    .longest .stat-number { color: #888; }
-    .divider { width: 1px; height: 60px; background: #333; }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <div class="stats">
-      <div class="stat total">
-        <div class="stat-number">${totalContributions}</div>
-        <div class="stat-label">all time</div>
-      </div>
-      <div class="divider"></div>
-      <div class="stat current">
-        <div class="stat-number">${streak.currentStreak}</div>
-        <div class="stat-label">current</div>
-      </div>
-      <div class="divider"></div>
-      <div class="stat longest">
-        <div class="stat-number">${streak.longestStreak}</div>
-        <div class="stat-label">longest</div>
-      </div>
-    </div>
-  </div>
-</body>
-</html>`,
-    200,
-    {
-      "Cache-Control": "public, max-age=3600",
-      "Content-Type": "text/html",
-    },
-  );
+  const content = `
+    <rect width="500" height="200" fill="#ffffff"/>
+    <rect x="10" y="10" width="480" height="180" rx="12" fill="#000000"/>
+    <line x1="180" y1="60" x2="180" y2="140" stroke="#333333" stroke-width="1"/>
+    <line x1="320" y1="60" x2="320" y2="140" stroke="#333333" stroke-width="1"/>
+    <text x="95" y="98" font-family="Segoe UI, sans-serif" font-size="36" font-weight="bold" fill="#ffffff" text-anchor="middle">${totalContributions}</text>
+    <text x="95" y="122" font-family="Segoe UI, sans-serif" font-size="11" fill="#666666" text-anchor="middle">all time</text>
+    <text x="250" y="98" font-family="Segoe UI, sans-serif" font-size="36" font-weight="bold" fill="#3b82f6" text-anchor="middle">${streak.currentStreak}</text>
+    <text x="250" y="122" font-family="Segoe UI, sans-serif" font-size="11" fill="#666666" text-anchor="middle">current</text>
+    <text x="405" y="98" font-family="Segoe UI, sans-serif" font-size="36" font-weight="bold" fill="#888888" text-anchor="middle">${streak.longestStreak}</text>
+    <text x="405" y="122" font-family="Segoe UI, sans-serif" font-size="11" fill="#666666" text-anchor="middle">longest</text>
+  `;
+
+  return c.text(getSvg(content), 200, {
+    "Cache-Control": "public, max-age=3600",
+    "Content-Type": "image/svg+xml",
+  });
 });
 
 export default app;
