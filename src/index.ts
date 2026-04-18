@@ -167,7 +167,6 @@ app.get("/", async (c) => {
     body {
       width: 400px;
       height: 200px;
-      background: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -236,7 +235,7 @@ app.get("/", async (c) => {
   <style>
     * { margin: 0; padding: 0; }
     body {
-      width: 400px;
+      width: 500px;
       height: 200px;
       background: #fff;
       display: flex;
@@ -244,14 +243,13 @@ app.get("/", async (c) => {
       justify-content: center;
     }
     .card {
-      width: 380px;
+      width: 480px;
       height: 180px;
       background: #000;
       border-radius: 8px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       font-family: 'Segoe UI', sans-serif;
       color: #fff;
     }
@@ -268,9 +266,10 @@ app.get("/", async (c) => {
 </html>`);
   }
 
-  const weeks =
-    graphqlData.data?.user?.contributionsCollection?.contributionCalendar
-      ?.weeks || [];
+  const calendar =
+    graphqlData.data?.user?.contributionsCollection?.contributionCalendar;
+  const weeks = calendar?.weeks || [];
+  const totalContributions = calendar?.totalContributions || 0;
   const streak = calculateStreakFromCalendar(weeks);
 
   return c.html(
@@ -283,7 +282,7 @@ app.get("/", async (c) => {
   <style>
     * { margin: 0; padding: 0; }
     body {
-      width: 400px;
+      width: 500px;
       height: 200px;
       background: #fff;
       display: flex;
@@ -291,37 +290,42 @@ app.get("/", async (c) => {
       justify-content: center;
     }
     .card {
-      width: 380px;
+      width: 480px;
       height: 180px;
       background: #000;
       border-radius: 8px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       font-family: 'Segoe UI', sans-serif;
       color: #fff;
     }
-    .username { font-size: 14px; color: #888; margin-bottom: 4px; }
-    .streaks { display: flex; gap: 32px; }
-    .streak { text-align: center; }
-    .streak-number { font-size: 40px; font-weight: bold; }
-    .current .streak-number { color: #3b82f6; }
-    .longest .streak-number { color: #fff; }
-    .streak-label { font-size: 12px; color: #666; }
+    .stats { display: flex; align-items: center; gap: 24px; }
+    .stat { text-align: center; padding: 0 20px; }
+    .stat-number { font-size: 36px; font-weight: bold; }
+    .stat-label { font-size: 11px; color: #666; margin-top: 2px; }
+    .total .stat-number { color: #fff; }
+    .current .stat-number { color: #3b82f6; }
+    .longest .stat-number { color: #888; }
+    .divider { width: 1px; height: 60px; background: #333; }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="username">@${username}</div>
-    <div class="streaks">
-      <div class="streak current">
-        <div class="streak-number">${streak.currentStreak}</div>
-        <div class="streak-label">current</div>
+    <div class="stats">
+      <div class="stat total">
+        <div class="stat-number">${totalContributions}</div>
+        <div class="stat-label">all time</div>
       </div>
-      <div class="streak longest">
-        <div class="streak-number">${streak.longestStreak}</div>
-        <div class="streak-label">longest</div>
+      <div class="divider"></div>
+      <div class="stat current">
+        <div class="stat-number">${streak.currentStreak}</div>
+        <div class="stat-label">current</div>
+      </div>
+      <div class="divider"></div>
+      <div class="stat longest">
+        <div class="stat-number">${streak.longestStreak}</div>
+        <div class="stat-label">longest</div>
       </div>
     </div>
   </div>
